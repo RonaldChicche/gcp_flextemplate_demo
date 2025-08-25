@@ -1,0 +1,13 @@
+(google) C:\Users\ronal\OneDrive\Documentos\Learning\GCP\01_flex_template>gcloud dataflow flex-template run "get-started-20250823-1609" ^
+More?   --template-file-gcs-location "gs://flextemplatebucket01/get-started-py.json" ^
+More?   --parameters output="gs://flextemplatebucket01/output-" ^
+More?   --additional-user-labels "owner=ronald,env=dev,stack=dataflow-flex,source=portfolio" ^
+More?   --region "southamerica-east1"
+job:
+  createTime: '2025-08-23T21:09:30.696605Z'
+  currentStateTime: '1970-01-01T00:00:00Z'
+  id: 2025-08-23_14_09_29-8126981717484960780
+  location: southamerica-east1
+  name: get-started-20250823-1609
+  projectId: pathlearn
+  startTime: '2025-08-23T21:09:30.696605Z'

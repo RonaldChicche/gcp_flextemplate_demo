@@ -1,0 +1,396 @@
+(google) C:\Users\ronal\OneDrive\Documentos\Learning\GCP\01_flex_template>gcloud dataflow flex-template build gs://flextemplatebucket01/get-started-py.json ^
+More?  --image-gcr-path "southamerica-east1-docker.pkg.dev/pathlearn/flex-template-artifact/get-started-python:latest" ^
+More?  --sdk-language "PYTHON" ^
+More?  --flex-template-base-image "PYTHON3" ^
+More?  --metadata-file "meta.json" ^
+More?  --py-path "." ^
+More?  --env "FLEX_TEMPLATE_PYTHON_PY_FILE=get-started.py" ^
+More?  --env "FLEX_TEMPLATE_PYTHON_REQUIREMENTS_FILE=requirements.txt"
+Copying files to a temp directory C:\Users\ronal\AppData\Local\Temp\tmplf7i9n9a
+Generating dockerfile to build the flex template container image...
+Generated Dockerfile. Contents: 
+FROM gcr.io/dataflow-templates-base/python3-template-launcher-base:latest
+
+ENV FLEX_TEMPLATE_PYTHON_PY_FILE=/template/get-started.py
+ENV FLEX_TEMPLATE_PYTHON_REQUIREMENTS_FILE=/template/requirements.txt
+
+COPY 01_flex_template /template/
+
+RUN apt-get update && apt-get install -y libffi-dev git && rm -rf /var/lib/apt/lists/* && pip install --no-cache-dir -U -r /template/requirements.txt && (pip check || (e=$?; echo "Building a container with incompatible dependencies is prevented by default. If you are sure you want to proceed, you need to create your own container image. See: https://cloud.google.com/dataflow/docs/guides/templates/configuring-flex-templates"; exit $e))
+
+Creating temporary archive of 5575 file(s) totalling 476.6 MiB before compression.
+Uploading tarball of [C:\Users\ronal\AppData\Local\Temp\tmplf7i9n9a] to [gs://pathlearn_cloudbuild/source/1755982523.913217-03f868c869c14d28a064c236468a9874.tgz]
+Pushing flex template container image to GCR...
+Created [https://cloudbuild.googleapis.com/v1/projects/pathlearn/locations/global/builds/98b7479e-026e-4659-b7bd-56725e45cf10].
+Logs are available at [ https://console.cloud.google.com/cloud-build/builds/98b7479e-026e-4659-b7bd-56725e45cf10?project=1076888133251 ].
+Waiting for build to complete. Polling interval: 1 second(s).
+--------------------------------------------------------------------------------------------- REMOTE BUILD OUTPUT ---------------------------------------------------------------------------------------------
+starting build "98b7479e-026e-4659-b7bd-56725e45cf10"
+
+FETCHSOURCE
+Fetching storage object: gs://pathlearn_cloudbuild/source/1755982523.913217-03f868c869c14d28a064c236468a9874.tgz#1755982882872005
+Copying gs://pathlearn_cloudbuild/source/1755982523.913217-03f868c869c14d28a064c236468a9874.tgz#1755982882872005...
+- [1 files][395.9 MiB/395.9 MiB]
+Operation completed over 1 objects/395.9 MiB.
+BUILD
+Already have image (with digest): gcr.io/cloud-builders/docker
+Sending build context to Docker daemon  504.6MB
+Step 1/5 : FROM gcr.io/dataflow-templates-base/python3-template-launcher-base:latest
+latest: Pulling from dataflow-templates-base/python3-template-launcher-base
+0c01110621e0: Pulling fs layer
+3b1eb73e9939: Pulling fs layer
+b1b8a0660a31: Pulling fs layer
+48b8862a18fa: Pulling fs layer
+a7d2ea3f33a8: Pulling fs layer
+b6754ffd1260: Pulling fs layer
+f57f9892d273: Pulling fs layer
+fabacb7a3f56: Pulling fs layer
+fb3cc01b6b59: Pulling fs layer
+552156598424: Pulling fs layer
+655ecc0a8ee1: Pulling fs layer
+d91b01e6512a: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+2e25fd503508: Pulling fs layer
+a4183055d295: Pulling fs layer
+41be0ae079c5: Pulling fs layer
+899f250e5f53: Pulling fs layer
+e78fb3bc2ff0: Pulling fs layer
+b6754ffd1260: Waiting
+f57f9892d273: Waiting
+fabacb7a3f56: Waiting
+fb3cc01b6b59: Waiting
+552156598424: Waiting
+655ecc0a8ee1: Waiting
+d91b01e6512a: Waiting
+4f4fb700ef54: Waiting
+2e25fd503508: Waiting
+a4183055d295: Waiting
+41be0ae079c5: Waiting
+899f250e5f53: Waiting
+e78fb3bc2ff0: Waiting
+48b8862a18fa: Waiting
+a7d2ea3f33a8: Waiting
+3b1eb73e9939: Verifying Checksum
+3b1eb73e9939: Download complete
+0c01110621e0: Verifying Checksum
+0c01110621e0: Download complete
+b1b8a0660a31: Verifying Checksum
+b1b8a0660a31: Download complete
+a7d2ea3f33a8: Verifying Checksum
+a7d2ea3f33a8: Download complete
+f57f9892d273: Verifying Checksum
+f57f9892d273: Download complete
+fabacb7a3f56: Verifying Checksum
+fabacb7a3f56: Download complete
+b6754ffd1260: Verifying Checksum
+b6754ffd1260: Download complete
+fb3cc01b6b59: Verifying Checksum
+fb3cc01b6b59: Download complete
+552156598424: Verifying Checksum
+552156598424: Download complete
+d91b01e6512a: Verifying Checksum
+d91b01e6512a: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+2e25fd503508: Verifying Checksum
+2e25fd503508: Download complete
+a4183055d295: Verifying Checksum
+a4183055d295: Download complete
+41be0ae079c5: Verifying Checksum
+41be0ae079c5: Download complete
+48b8862a18fa: Verifying Checksum
+48b8862a18fa: Download complete
+e78fb3bc2ff0: Verifying Checksum
+e78fb3bc2ff0: Download complete
+899f250e5f53: Verifying Checksum
+899f250e5f53: Download complete
+0c01110621e0: Pull complete
+3b1eb73e9939: Pull complete
+b1b8a0660a31: Pull complete
+655ecc0a8ee1: Verifying Checksum
+655ecc0a8ee1: Download complete
+48b8862a18fa: Pull complete
+a7d2ea3f33a8: Pull complete
+b6754ffd1260: Pull complete
+f57f9892d273: Pull complete
+fabacb7a3f56: Pull complete
+fb3cc01b6b59: Pull complete
+552156598424: Pull complete
+655ecc0a8ee1: Pull complete
+d91b01e6512a: Pull complete
+4f4fb700ef54: Pull complete
+2e25fd503508: Pull complete
+a4183055d295: Pull complete
+41be0ae079c5: Pull complete
+899f250e5f53: Pull complete
+e78fb3bc2ff0: Pull complete
+Digest: sha256:afc0deee9c9284688137440409b0dabc985133dd66b5d27105cb6d23c5960821
+Status: Downloaded newer image for gcr.io/dataflow-templates-base/python3-template-launcher-base:latest
+ 472ed5d0af6f
+Step 2/5 : ENV FLEX_TEMPLATE_PYTHON_PY_FILE=/template/get-started.py
+ Running in 342efa71d658
+Removing intermediate container 342efa71d658
+ db3cc29279ae
+Step 3/5 : ENV FLEX_TEMPLATE_PYTHON_REQUIREMENTS_FILE=/template/requirements.txt
+ Running in 811072abe201
+Removing intermediate container 811072abe201
+ 62690d0c2428
+Step 4/5 : COPY 01_flex_template /template/
+ 319a8cf72011
+Step 5/5 : RUN apt-get update && apt-get install -y libffi-dev git && rm -rf /var/lib/apt/lists/* && pip install --no-cache-dir -U -r /template/requirements.txt && (pip check || (e=$?; echo "Building a container with incompatible dependencies is prevented by default. If you are sure you want to proceed, you need to create your own container image. See: https://cloud.google.com/dataflow/docs/guides/templates/configuring-flex-templates"; exit $e))
+ Running in 01269ed80221
+Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [48.0 kB]
+Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8793 kB]
+Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [277 kB]
+Fetched 9331 kB in 2s (5533 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+libffi-dev is already the newest version (3.4.4-1).
+git is already the newest version (1:2.39.5-0+deb12u2).
+0 upgraded, 0 newly installed, 0 to remove and 22 not upgraded.
+Requirement already satisfied: apache-beam[gcp] in /usr/local/lib/python3.9/site-packages (from -r /template/requirements.txt (line 1)) (2.66.0)
+Collecting apache-beam[gcp] (from -r /template/requirements.txt (line 1))
+  Downloading apache_beam-2.67.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (19 kB)
+Requirement already satisfied: crcmod<2.0,>=1.7 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.7)
+Requirement already satisfied: orjson<4,>=3.9.7 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (3.10.18)
+Requirement already satisfied: dill<0.3.2,>=0.3.1.1 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.3.1.1)
+Requirement already satisfied: fastavro<2,>=0.23.6 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.11.1)
+Requirement already satisfied: fasteners<1.0,>=0.3 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.19)
+Requirement already satisfied: grpcio!=1.48.0,!=1.59.*,!=1.60.*,!=1.61.*,!=1.62.0,!=1.62.1,<1.66.0,<2,>=1.33.1 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.65.5)
+Requirement already satisfied: hdfs<3.0.0,>=2.1.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.7.3)
+Requirement already satisfied: httplib2<0.23.0,>=0.8 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.22.0)
+Requirement already satisfied: jsonschema<5.0.0,>=4.0.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (4.23.0)
+Requirement already satisfied: jsonpickle<4.0.0,>=3.0.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (3.4.2)
+Requirement already satisfied: numpy<2.3.0,>=1.14.3 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.0.2)
+Requirement already satisfied: objsize<0.8.0,>=0.6.1 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.7.1)
+Requirement already satisfied: packaging>=22.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (25.0)
+Requirement already satisfied: pymongo<5.0.0,>=3.8.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (4.13.0)
+Requirement already satisfied: proto-plus<2,>=1.7.1 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.26.1)
+Requirement already satisfied: protobuf!=4.0.*,!=4.21.*,!=4.22.0,!=4.23.*,!=4.24.*,<6.0.0.dev0,>=3.20.3 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (5.29.4)
+Requirement already satisfied: pydot<2,>=1.2.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.4.2)
+Requirement already satisfied: python-dateutil<3,>=2.8.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.9.0.post0)
+Requirement already satisfied: pytz>=2018.3 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2025.2)
+Requirement already satisfied: redis<6,>=5.0.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (5.3.0)
+Requirement already satisfied: regex>=2020.6.8 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2024.11.6)
+Collecting requests<3.0.0,>=2.32.4 (from apache-beam[gcp]->-r /template/requirements.txt (line 1))
+  Downloading requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+Requirement already satisfied: sortedcontainers>=2.4.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.4.0)
+Requirement already satisfied: typing-extensions>=3.7.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (4.13.2)
+Requirement already satisfied: zstandard<1,>=0.18.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.23.0)
+Requirement already satisfied: pyyaml<7.0.0,>=3.12 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (6.0.2)
+Collecting pymilvus<3.0.0,>=2.5.10 (from apache-beam[gcp]->-r /template/requirements.txt (line 1))
+  Downloading pymilvus-2.6.0-py3-none-any.whl.metadata (5.8 kB)
+Requirement already satisfied: pyarrow<19.0.0,>=3.0.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (18.1.0)
+Requirement already satisfied: pyarrow-hotfix<1 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.7)
+Requirement already satisfied: cachetools<7,>=3.1.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (5.5.2)
+Requirement already satisfied: google-api-core<3,>=2.0.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.24.2)
+Requirement already satisfied: google-apitools<0.5.32,>=0.5.31 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.5.31)
+Requirement already satisfied: google-auth<3,>=1.18.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.40.1)
+Requirement already satisfied: google-auth-httplib2<0.3.0,>=0.1.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.2.0)
+Requirement already satisfied: google-cloud-datastore<3,>=2.0.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.21.0)
+Requirement already satisfied: google-cloud-pubsub<3,>=2.1.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.29.0)
+Requirement already satisfied: google-cloud-pubsublite<2,>=1.2.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.12.0)
+Requirement already satisfied: google-cloud-storage<3,>=2.18.2 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.19.0)
+Requirement already satisfied: google-cloud-bigquery<4,>=2.0.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (3.32.0)
+Requirement already satisfied: google-cloud-bigquery-storage<3,>=2.6.3 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.31.0)
+Requirement already satisfied: google-cloud-core<3,>=2.0.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.4.3)
+Requirement already satisfied: google-cloud-bigtable<3,>=2.19.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.30.1)
+Requirement already satisfied: google-cloud-spanner<4,>=3.0.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (3.54.0)
+Requirement already satisfied: google-cloud-dlp<4,>=3.0.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (3.29.0)
+Requirement already satisfied: google-cloud-language<3,>=2.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.17.1)
+Requirement already satisfied: google-cloud-videointelligence<3,>=2.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.16.1)
+Requirement already satisfied: google-cloud-vision<4,>=2 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (3.10.1)
+Requirement already satisfied: google-cloud-recommendations-ai<0.11.0,>=0.1.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.10.17)
+Requirement already satisfied: google-cloud-aiplatform<2.0,>=1.26.0 in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.93.0)
+Requirement already satisfied: keyrings.google-artifactregistry-auth in /usr/local/lib/python3.9/site-packages (from apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.1.2)
+Requirement already satisfied: googleapis-common-protos<2.0.0,>=1.56.2 in /usr/local/lib/python3.9/site-packages (from google-api-core<3,>=2.0.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.70.0)
+Requirement already satisfied: oauth2client>=1.4.12 in /usr/local/lib/python3.9/site-packages (from google-apitools<0.5.32,>=0.5.31->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (4.1.3)
+Requirement already satisfied: six>=1.12.0 in /usr/local/lib/python3.9/site-packages (from google-apitools<0.5.32,>=0.5.31->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.17.0)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in /usr/local/lib/python3.9/site-packages (from google-auth<3,>=1.18.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.4.2)
+Requirement already satisfied: rsa<5,>=3.1.4 in /usr/local/lib/python3.9/site-packages (from google-auth<3,>=1.18.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (4.9.1)
+Requirement already satisfied: google-cloud-resource-manager<3.0.0,>=1.3.3 in /usr/local/lib/python3.9/site-packages (from google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.14.2)
+Requirement already satisfied: shapely<3.0.0 in /usr/local/lib/python3.9/site-packages (from google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.0.7)
+Requirement already satisfied: google-genai<2.0.0,>=1.0.0 in /usr/local/lib/python3.9/site-packages (from google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.15.0)
+Requirement already satisfied: pydantic<3 in /usr/local/lib/python3.9/site-packages (from google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.11.4)
+Requirement already satisfied: docstring-parser<1 in /usr/local/lib/python3.9/site-packages (from google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.16)       
+Requirement already satisfied: grpcio-status<2.0.dev0,>=1.33.2 in /usr/local/lib/python3.9/site-packages (from google-api-core[grpc]!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,!=2.4.*,!=2.5.*,!=2.6.*,!=2.7.*,<3.0.0,>=1.34.1->google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.65.5)
+Requirement already satisfied: google-resumable-media<3.0.0,>=2.0.0 in /usr/local/lib/python3.9/site-packages (from google-cloud-bigquery<4,>=2.0.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.7.2)
+Requirement already satisfied: grpc-google-iam-v1<1.0.0,>=0.12.4 in /usr/local/lib/python3.9/site-packages (from google-cloud-bigtable<3,>=2.19.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.14.2)
+Requirement already satisfied: google-crc32c<2.0.0dev,>=1.5.0 in /usr/local/lib/python3.9/site-packages (from google-cloud-bigtable<3,>=2.19.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.7.1)
+Requirement already satisfied: opentelemetry-api>=1.27.0 in /usr/local/lib/python3.9/site-packages (from google-cloud-pubsub<3,>=2.1.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.33.1)     
+Requirement already satisfied: opentelemetry-sdk>=1.27.0 in /usr/local/lib/python3.9/site-packages (from google-cloud-pubsub<3,>=2.1.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.33.1)     
+Requirement already satisfied: overrides<8.0.0,>=6.0.1 in /usr/local/lib/python3.9/site-packages (from google-cloud-pubsublite<2,>=1.2.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (7.7.0)    
+Requirement already satisfied: sqlparse>=0.4.4 in /usr/local/lib/python3.9/site-packages (from google-cloud-spanner<4,>=3.0.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.5.3)
+Requirement already satisfied: grpc-interceptor>=0.15.4 in /usr/local/lib/python3.9/site-packages (from google-cloud-spanner<4,>=3.0.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.15.4)     
+Requirement already satisfied: anyio<5.0.0,>=4.8.0 in /usr/local/lib/python3.9/site-packages (from google-genai<2.0.0,>=1.0.0->google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (4.9.0)
+Requirement already satisfied: httpx<1.0.0,>=0.28.1 in /usr/local/lib/python3.9/site-packages (from google-genai<2.0.0,>=1.0.0->google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.28.1)
+Requirement already satisfied: websockets<15.1.0,>=13.0.0 in /usr/local/lib/python3.9/site-packages (from google-genai<2.0.0,>=1.0.0->google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (15.0.1)
+Requirement already satisfied: exceptiongroup>=1.0.2 in /usr/local/lib/python3.9/site-packages (from anyio<5.0.0,>=4.8.0->google-genai<2.0.0,>=1.0.0->google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.3.0)
+Requirement already satisfied: idna>=2.8 in /usr/local/lib/python3.9/site-packages (from anyio<5.0.0,>=4.8.0->google-genai<2.0.0,>=1.0.0->google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (3.10)
+Requirement already satisfied: sniffio>=1.1 in /usr/local/lib/python3.9/site-packages (from anyio<5.0.0,>=4.8.0->google-genai<2.0.0,>=1.0.0->google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.3.1)
+Requirement already satisfied: docopt in /usr/local/lib/python3.9/site-packages (from hdfs<3.0.0,>=2.1.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.6.2)
+Requirement already satisfied: pyparsing!=3.0.0,!=3.0.1,!=3.0.2,!=3.0.3,<4,>=2.4.2 in /usr/local/lib/python3.9/site-packages (from httplib2<0.23.0,>=0.8->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (3.2.3)
+Requirement already satisfied: certifi in /usr/local/lib/python3.9/site-packages (from httpx<1.0.0,>=0.28.1->google-genai<2.0.0,>=1.0.0->google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2025.4.26)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.9/site-packages (from httpx<1.0.0,>=0.28.1->google-genai<2.0.0,>=1.0.0->google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.0.9)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.9/site-packages (from httpcore==1.*->httpx<1.0.0,>=0.28.1->google-genai<2.0.0,>=1.0.0->google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.16.0)
+Requirement already satisfied: attrs>=22.2.0 in /usr/local/lib/python3.9/site-packages (from jsonschema<5.0.0,>=4.0.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (25.3.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /usr/local/lib/python3.9/site-packages (from jsonschema<5.0.0,>=4.0.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2025.4.1)
+Requirement already satisfied: referencing>=0.28.4 in /usr/local/lib/python3.9/site-packages (from jsonschema<5.0.0,>=4.0.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.36.2)
+Requirement already satisfied: rpds-py>=0.7.1 in /usr/local/lib/python3.9/site-packages (from jsonschema<5.0.0,>=4.0.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.25.0)
+Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.9/site-packages (from pydantic<3->google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.33.2 in /usr/local/lib/python3.9/site-packages (from pydantic<3->google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.33.2)
+Requirement already satisfied: typing-inspection>=0.4.0 in /usr/local/lib/python3.9/site-packages (from pydantic<3->google-cloud-aiplatform<2.0,>=1.26.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.4.0)
+Requirement already satisfied: setuptools>69 in /usr/local/lib/python3.9/site-packages (from pymilvus<3.0.0,>=2.5.10->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (80.9.0)
+INFO: pip is looking at multiple versions of pymilvus to determine which version is compatible with other requirements. This could take a while.
+  Downloading pymilvus-2.5.15-py3-none-any.whl.metadata (5.8 kB)
+Collecting python-dotenv<2.0.0,>=1.0.1 (from pymilvus<3.0.0,>=2.5.10->apache-beam[gcp]->-r /template/requirements.txt (line 1))
+  Downloading python_dotenv-1.1.1-py3-none-any.whl.metadata (24 kB)
+Collecting ujson>=2.0.0 (from pymilvus<3.0.0,>=2.5.10->apache-beam[gcp]->-r /template/requirements.txt (line 1))
+  Downloading ujson-5.11.0-cp39-cp39-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (9.4 kB)
+Requirement already satisfied: pandas>=1.2.4 in /usr/local/lib/python3.9/site-packages (from pymilvus<3.0.0,>=2.5.10->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.2.3)
+Collecting milvus-lite>=2.4.0 (from pymilvus<3.0.0,>=2.5.10->apache-beam[gcp]->-r /template/requirements.txt (line 1))
+  Downloading milvus_lite-2.5.1-py3-none-manylinux2014_x86_64.whl.metadata (10.0 kB)
+Requirement already satisfied: dnspython<3.0.0,>=1.16.0 in /usr/local/lib/python3.9/site-packages (from pymongo<5.0.0,>=3.8.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.7.0)
+Requirement already satisfied: PyJWT~=2.9.0 in /usr/local/lib/python3.9/site-packages (from redis<6,>=5.0.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.9.0)
+Requirement already satisfied: async-timeout>=4.0.3 in /usr/local/lib/python3.9/site-packages (from redis<6,>=5.0.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (5.0.1)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.9/site-packages (from requests<3.0.0,>=2.32.4->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (3.4.2)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.9/site-packages (from requests<3.0.0,>=2.32.4->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.4.0)
+Requirement already satisfied: pyasn1>=0.1.3 in /usr/local/lib/python3.9/site-packages (from rsa<5,>=3.1.4->google-auth<3,>=1.18.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.6.1)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.9/site-packages (from milvus-lite>=2.4.0->pymilvus<3.0.0,>=2.5.10->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (4.67.1)
+Requirement already satisfied: deprecated>=1.2.6 in /usr/local/lib/python3.9/site-packages (from opentelemetry-api>=1.27.0->google-cloud-pubsub<3,>=2.1.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.2.18)
+Requirement already satisfied: importlib-metadata<8.7.0,>=6.0 in /usr/local/lib/python3.9/site-packages (from opentelemetry-api>=1.27.0->google-cloud-pubsub<3,>=2.1.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (8.6.1)
+Requirement already satisfied: zipp>=3.20 in /usr/local/lib/python3.9/site-packages (from importlib-metadata<8.7.0,>=6.0->opentelemetry-api>=1.27.0->google-cloud-pubsub<3,>=2.1.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (3.21.0)
+Requirement already satisfied: wrapt<2,>=1.10 in /usr/local/lib/python3.9/site-packages (from deprecated>=1.2.6->opentelemetry-api>=1.27.0->google-cloud-pubsub<3,>=2.1.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.17.2)
+Requirement already satisfied: opentelemetry-semantic-conventions==0.54b1 in /usr/local/lib/python3.9/site-packages (from opentelemetry-sdk>=1.27.0->google-cloud-pubsub<3,>=2.1.0->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.54b1)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.9/site-packages (from pandas>=1.2.4->pymilvus<3.0.0,>=2.5.10->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2025.2)       
+Requirement already satisfied: keyring in /usr/local/lib/python3.9/site-packages (from keyrings.google-artifactregistry-auth->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (25.6.0)
+Requirement already satisfied: pluggy in /usr/local/lib/python3.9/site-packages (from keyrings.google-artifactregistry-auth->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.6.0)
+Requirement already satisfied: SecretStorage>=3.2 in /usr/local/lib/python3.9/site-packages (from keyring->keyrings.google-artifactregistry-auth->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (3.3.3)
+Requirement already satisfied: jeepney>=0.4.2 in /usr/local/lib/python3.9/site-packages (from keyring->keyrings.google-artifactregistry-auth->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (0.9.0)
+Requirement already satisfied: jaraco.classes in /usr/local/lib/python3.9/site-packages (from keyring->keyrings.google-artifactregistry-auth->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (3.4.0)
+Requirement already satisfied: jaraco.functools in /usr/local/lib/python3.9/site-packages (from keyring->keyrings.google-artifactregistry-auth->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (4.1.0)
+Requirement already satisfied: jaraco.context in /usr/local/lib/python3.9/site-packages (from keyring->keyrings.google-artifactregistry-auth->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (6.0.1)
+Requirement already satisfied: cryptography>=2.0 in /usr/local/lib/python3.9/site-packages (from SecretStorage>=3.2->keyring->keyrings.google-artifactregistry-auth->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (45.0.2)
+Requirement already satisfied: cffi>=1.14 in /usr/local/lib/python3.9/site-packages (from cryptography>=2.0->SecretStorage>=3.2->keyring->keyrings.google-artifactregistry-auth->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.17.1)
+Requirement already satisfied: pycparser in /usr/local/lib/python3.9/site-packages (from cffi>=1.14->cryptography>=2.0->SecretStorage>=3.2->keyring->keyrings.google-artifactregistry-auth->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (2.22)
+Requirement already satisfied: more-itertools in /usr/local/lib/python3.9/site-packages (from jaraco.classes->keyring->keyrings.google-artifactregistry-auth->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (10.7.0)
+Requirement already satisfied: backports.tarfile in /usr/local/lib/python3.9/site-packages (from jaraco.context->keyring->keyrings.google-artifactregistry-auth->apache-beam[gcp]->-r /template/requirements.txt (line 1)) (1.2.0)
+Downloading apache_beam-2.67.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.5 MB)
+   ???????????????????????????????????????? 16.5/16.5 MB 263.0 MB/s eta 0:00:00
+Downloading pymilvus-2.5.15-py3-none-any.whl (241 kB)
+Downloading python_dotenv-1.1.1-py3-none-any.whl (20 kB)
+Downloading requests-2.32.5-py3-none-any.whl (64 kB)
+Downloading milvus_lite-2.5.1-py3-none-manylinux2014_x86_64.whl (55.3 MB)
+   ???????????????????????????????????????? 55.3/55.3 MB 197.1 MB/s eta 0:00:00
+Downloading ujson-5.11.0-cp39-cp39-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (57 kB)
+Installing collected packages: ujson, requests, python-dotenv, milvus-lite, pymilvus, apache-beam
+  Attempting uninstall: requests
+    Found existing installation: requests 2.32.3
+    Uninstalling requests-2.32.3:
+      Successfully uninstalled requests-2.32.3
+  Attempting uninstall: apache-beam
+    Found existing installation: apache-beam 2.66.0
+    Uninstalling apache-beam-2.66.0:
+      Successfully uninstalled apache-beam-2.66.0
+
+Successfully installed apache-beam-2.67.0 milvus-lite-2.5.1 pymilvus-2.5.15 python-dotenv-1.1.1 requests-2.32.5 ujson-5.11.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.1.1 -> 25.2
+[notice] To update, run: pip install --upgrade pip
+No broken requirements found.
+Removing intermediate container 01269ed80221
+ bb25f8276589
+Successfully built bb25f8276589
+Successfully tagged southamerica-east1-docker.pkg.dev/pathlearn/flex-template-artifact/get-started-python:latest
+PUSH
+Pushing southamerica-east1-docker.pkg.dev/pathlearn/flex-template-artifact/get-started-python:latest
+The push refers to repository [southamerica-east1-docker.pkg.dev/pathlearn/flex-template-artifact/get-started-python]
+83b95baefbc1: Preparing
+c1111aebedd3: Preparing
+3dafe839ed86: Preparing
+baff53d9944c: Preparing
+4f734284375e: Preparing
+f0a9fa4ed056: Preparing
+0ad348ff86eb: Preparing
+5f70bf18a086: Preparing
+b6d689de36e0: Preparing
+5d3442bd7c12: Preparing
+cc8ea5b6c3a0: Preparing
+a4efef47ea8e: Preparing
+25687db29add: Preparing
+128b797dca4e: Preparing
+af0292952dc6: Preparing
+f9a3c618459a: Preparing
+f9093a7aaa16: Preparing
+1c49688bd8eb: Preparing
+f5b8fb1def00: Preparing
+8f003894a7ef: Preparing
+f0a9fa4ed056: Waiting
+0ad348ff86eb: Waiting
+5f70bf18a086: Waiting
+b6d689de36e0: Waiting
+5d3442bd7c12: Waiting
+cc8ea5b6c3a0: Waiting
+a4efef47ea8e: Waiting
+25687db29add: Waiting
+128b797dca4e: Waiting
+af0292952dc6: Waiting
+f9a3c618459a: Waiting
+f9093a7aaa16: Waiting
+1c49688bd8eb: Waiting
+f5b8fb1def00: Waiting
+8f003894a7ef: Waiting
+3dafe839ed86: Layer already exists
+4f734284375e: Layer already exists
+baff53d9944c: Layer already exists
+0ad348ff86eb: Layer already exists
+f0a9fa4ed056: Layer already exists
+5f70bf18a086: Layer already exists
+b6d689de36e0: Layer already exists
+5d3442bd7c12: Layer already exists
+cc8ea5b6c3a0: Layer already exists
+a4efef47ea8e: Layer already exists
+25687db29add: Layer already exists
+128b797dca4e: Layer already exists
+f9a3c618459a: Layer already exists
+af0292952dc6: Layer already exists
+f9093a7aaa16: Layer already exists
+1c49688bd8eb: Layer already exists
+f5b8fb1def00: Layer already exists
+83b95baefbc1: Pushed
+8f003894a7ef: Pushed
+c1111aebedd3: Pushed
+latest: digest: sha256:3ae9885e0dd9cde73fb2f36a8e4e887afa3c5fbdd44a986e9a1735fe496e9cdb size: 4531
+DONE
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Successfully saved container spec in flex template file.
+Template File GCS Location: gs://flextemplatebucket01/get-started-py.json
+Container Spec:
+
+{
+    "defaultEnvironment": {},
+    "image": "southamerica-east1-docker.pkg.dev/pathlearn/flex-template-artifact/get-started-python:latest",
+    "metadata": {
+        "description": "An example flex template for Python.",
+        "name": "Getting started Python flex template",
+        "parameters": [
+            {
+                "helpText": "The path and filename prefix for writing output files. Example: gs://your-bucket/your-path",
+                "label": "Output destination",
+                "name": "output",
+                "regexes": [
+                    "^gs:\\/\\/[^\\n\\r]+$"
+                ]
+            }
+        ]
+    },
+    "sdkInfo": {
+        "language": "PYTHON"
+    }
+}

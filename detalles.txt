@@ -1,0 +1,82 @@
+# HAbilita estos servicios
+    Dataflow
+    Compute Engine
+    Logging
+    Cloud Storage
+    Cloud Storage JSON
+    Resource Manager
+    Artifact Registry
+    Cloud Build API
+
+gcloud services enable dataflow compute_component logging storage_component storage_api cloudresourcemanager.googleapis.com artifactregistry.googleapis.com cloudbuild.googleapis.com
+
+# habilita estos permisos a tu cuenta de usuario
+roles/iam.serviceAccountUser
+
+
+# habilita estos permisos para tu cuenta de servicio de compouter Engine
+    -> Compute engine SA : PROJECT_NUMBER-compute@developer.gserviceaccount.com
+    roles/dataflow.admin
+    roles/dataflow.worker
+    roles/storage.objectAdmin
+    roles/artifactregistry.writer
+
+# ten en cuenta estos nombres
+LOCATION = southamerica-east1
+PROJECT = pathlearn
+REGION = southamerica-east1
+BUCKET = flextemplatebucket01
+
+
+# Crea el bucket por interfaz o comando
+gcloud storage buckets create gs://BUCKET_NAME
+
+# Crea un repo de artifact registry por interfaz o comando
+gcloud artifacts repositories create REPOSITORY ^
+ --repository-format=docker ^
+ --location=LOCATION
+
+# intala apache beam en tu entorno de python (windows)
+pip install "apache-beam[gcp]"
+
+# configura docker para autenticar solicitudes de artifact registry
+gcloud auth configure-docker LOCATION-docker.pkg.dev
+
+# Response ---------------
+gcloud auth configure-docker southamerica-east1-docker.pkg.dev
+
+(google) C:\Users\ronal\OneDrive\Documentos\Learning\GCP\01_flex_template>gcloud auth configure-docker southamerica-east1-docker.pkg.dev
+Adding credentials for: southamerica-east1-docker.pkg.dev
+After update, the following will be written to your Docker config file located at [C:\Users\ronal\.docker\config.json]:
+ {
+  "credHelpers": {
+    "southamerica-east1-docker.pkg.dev": "gcloud"
+  }
+}
+
+Do you want to continue (Y/n)?  y
+
+Docker configuration file updated.
+
+
+# Compila flex
+
+gcloud dataflow flex-template build gs://flextemplatebucket01/get-started-py.json ^
+ --image-gcr-path "southamerica-east1-docker.pkg.dev/pathlearn/flex-template-artifact/get-started-python:latest" ^
+ --sdk-language "PYTHON" ^
+ --flex-template-base-image "PYTHON3" ^
+ --metadata-file "meta.json" ^
+ --py-path "." ^
+ --env "FLEX_TEMPLATE_PYTHON_PY_FILE=get-started.py" ^
+ --env "FLEX_TEMPLATE_PYTHON_REQUIREMENTS_FILE=requirements.txt"
+
+# Ejecuta flex
+
+gcloud dataflow flex-template run "get-started-`date +%Y%m%d-%H%M%S`" ^
+ --template-file-gcs-location "gs://flextemplatebucket01/get-started-py.json" ^
+ --parameters output="gs://flextemplatebucket01/output-" ^
+ --additional-user-labels "owner=ronald,env=dev,stack=dataflow-flex,source=portfolio" ^
+ --region "southamerica-east1"
+
+
+
